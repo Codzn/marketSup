@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MarketSup — tes courses selon ton budget</title>
+  <meta name="description" content="Entre ton budget, ton supermarché et ton foyer : MarketSup compose ta semaine de repas et ta liste de courses.">
+  <meta name="theme-color" content="#1f8a4c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" data-action="tab" data-tab="plan">
+      <span class="brand-logo">🛒</span>
+      <span class="brand-name">Market<b>Sup</b></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-action="tab" data-tab="plan" class="tab"><span>🧭</span><em>Planifier</em></button>
+      <button data-action="tab" data-tab="week" class="tab"><span>📅</span><em>Ma semaine</em></button>
+      <button data-action="tab" data-tab="list" class="tab"><span>🧾</span><em>Courses</em><i class="badge" id="listBadge" hidden></i></button>
+      <button data-action="tab" data-tab="recipes" class="tab"><span>📖</span><em>Recettes</em></button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="view" id="view-plan"></section>
+    <section class="view" id="view-week"></section>
+    <section class="view" id="view-list"></section>
+    <section class="view" id="view-recipes"></section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-action="close-modal" aria-label="Fermer">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="loading" id="loading" hidden>
+    <div class="loading-card">
+      <div class="cart-anim">🛒</div>
+      <p id="loadingText">On compose ta semaine…</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
